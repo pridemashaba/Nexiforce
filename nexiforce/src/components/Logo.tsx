@@ -15,7 +15,7 @@ export default function Logo({
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <img
-        src="/assets/NexiForce Technology Logo.png"
+        src="/logo.png"
         alt="NexiForce"
         className="h-7 w-auto sm:h-8 sm:w-auto shrink-0"
         style={{ objectFit: "contain" }}
