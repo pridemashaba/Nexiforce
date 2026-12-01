@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#06152F"/>
+  
+  <!-- Decorative brand gradient circles -->
+  <circle cx="200" cy="500" r="200" fill="#0878F9" opacity="0.15"/>
+  <circle cx="1000" cy="150" r="250" fill="#38A6FF" opacity="0.1"/>
+  
+  <!-- Logo N symbol -->
+  <path d="M340 200h150v200h-150zM710 200h150v400h-150zM340 600h500v100h-500z" fill="#0878F9"/>
+  
+  <!-- Company name -->
+  <text x="600" y="320" font-family="Inter, system-ui, sans-serif" font-size="72" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-0.02em">NEXIFORCE</text>
+  
+  <!-- Tagline -->
+  <text x="600" y="400" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="500" fill="#38A6FF" text-anchor="middle">Digital Solutions for Growing Businesses</text>
+  
+  <!-- Services -->
+  <text x="600" y="460" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="middle" opacity="0.8">Websites &bull; Apps &bull; UI/UX Design &bull; Graphic Design &bull; Database Services</text>
+  
+  <!-- Location -->
+  <text x="600" y="500" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="400" fill="#94a3b8" text-anchor="middle">South Africa</text>
+</svg>
