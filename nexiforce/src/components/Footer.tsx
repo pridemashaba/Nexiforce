@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { navLinks, site } from "../data/site";
 import Logo from "./Logo";
+import CookieSettingsLink from "./CookieSettingsLink";
 
 export default function Footer() {
   return (
@@ -24,6 +25,12 @@ export default function Footer() {
                 <Link to={l.to} className="text-sm hover:text-white">{l.label}</Link>
               </li>
             ))}
+            <li className="mt-3">
+              <Link to="/privacy-policy" className="text-sm text-slate-400 hover:text-white">Privacy Policy</Link>
+            </li>
+            <li className="mt-1">
+              <Link to="/cookie-policy" className="text-sm text-slate-400 hover:text-white">Cookie Policy</Link>
+            </li>
           </ul>
         </div>
 
@@ -34,6 +41,9 @@ export default function Footer() {
             <li>Phone: {site.phone}</li>
             <li>Location: {site.location}</li>
           </ul>
+          <div className="mt-5 flex items-center gap-1">
+            <CookieSettingsLink />
+          </div>
         </div>
       </div>
       <div className="border-t border-white/10">

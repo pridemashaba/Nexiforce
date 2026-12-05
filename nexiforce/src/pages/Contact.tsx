@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, AlertCircle, CheckCircle2, MessageCircle } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -23,20 +24,33 @@ type SubmitStatus = "idle" | "success" | "error";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mkjrlaqb";
 
+const sanitize = (value: string): string => value.trim().replace(/<[^>]*>/g, "");
+
 export default function Contact() {
   usePageMeta(
     "Contact — Nexiforce",
     "Get in touch with Nexiforce for a quote or to discuss your project."
   );
 
+  const formRef = useRef<HTMLFormElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Partial<FormState>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle");
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypotFilled, setHoneypotFilled] = useState(false);
+
+  useEffect(() => {
+    const input = honeypotRef.current;
+    if (!input) return;
+    const onInput = () => setHoneypotFilled(input.value.length > 0);
+    input.addEventListener("input", onInput);
+    return () => input.removeEventListener("input", onInput);
+  }, []);
 
   const update = (key: keyof FormState, value: string) => {
-    setForm((f) => ({ ...f, [key]: value }));
+    setForm((f) => ({ ...f, [key]: sanitize(value) }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
@@ -54,6 +68,14 @@ export default function Contact() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypotFilled) {
+      // Honeypot filled: likely a bot. Silently ignore without revealing protection.
+      setForm(initial);
+      setErrors({});
+      setSubmitStatus("idle");
+      setSubmitError(null);
+      return;
+    }
     if (!validate()) return;
 
     setIsSubmitting(true);
@@ -61,13 +83,13 @@ export default function Contact() {
     setSubmitStatus("idle");
 
     const formData = new FormData();
-    formData.append("name", form.name.trim());
-    formData.append("business", form.business.trim());
-    formData.append("email", form.email.trim());
-    formData.append("phone", form.phone.trim());
+    formData.append("name", form.name);
+    formData.append("business", form.business);
+    formData.append("email", form.email);
+    formData.append("phone", form.phone);
     formData.append("service", form.service);
-    formData.append("Message", form.description.trim());
-    formData.append("replyto", form.email.trim());
+    formData.append("Message", form.description);
+    formData.append("replyto", form.email);
 
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
@@ -82,6 +104,7 @@ export default function Contact() {
         setSubmitStatus("success");
         setForm(initial);
         setErrors({});
+        formRef.current?.reset();
       } else {
         setSubmitStatus("error");
         setSubmitError("Failed to send your message. Please try again or contact us via WhatsApp.");
@@ -99,6 +122,7 @@ export default function Contact() {
     setErrors({});
     setSubmitStatus("idle");
     setSubmitError(null);
+    formRef.current?.reset();
   };
 
   return (
@@ -115,9 +139,7 @@ export default function Contact() {
 
       <section className="bg-white">
         <div className="container-wide py-16 grid gap-10 md:grid-cols-[1fr,380px]">
-          {/* Form */}
           <div>
-
             {submitStatus === "success" ? (
               <div className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
                 <div className="flex items-center gap-2 text-emerald-700 font-semibold">
@@ -171,8 +193,28 @@ export default function Contact() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="mt-6 grid gap-4" noValidate>
+              <form ref={formRef} onSubmit={onSubmit} className="mt-6 grid gap-4" noValidate>
                 <SectionHeading eyebrow="Enquiry form" title="Tell us what you need" />
+
+                <p className="mt-2 text-xs text-slate-500">
+                  We only use your details to respond to your enquiry. We do not sell or share your information with
+                  marketers. Read our <Link to="/privacy-policy" className="text-brand hover:underline">Privacy Policy</Link>.
+                </p>
+
+                {/* Honeypot field: hidden from users, filled by bots */}
+                <div className="block">
+                  <span className="mb-1 block text-sm font-medium text-navy">Leave this field empty</span>
+                  <input
+                    id="hp-field"
+                    ref={honeypotRef}
+                    name="hp"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="absolute -mt-px left-0 w-px h-px border-0 p-0 -space-x-px opacity-0 outline-none"
+                    aria-hidden="true"
+                  />
+                </div>
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Name *" error={errors.name}>
                     <input
@@ -235,7 +277,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || honeypotFilled}
                   className="mt-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-blue-600 transition disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? "Sending…" : "Submit"}
@@ -244,7 +286,6 @@ export default function Contact() {
             ))}
           </div>
 
-          {/* Sidebar */}
           <aside className="space-y-4">
             <div className="rounded-xl border border-slate-200 p-5">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-navy">Direct contact</h3>
