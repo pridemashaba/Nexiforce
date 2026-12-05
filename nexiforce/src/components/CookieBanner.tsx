@@ -41,14 +41,17 @@ export default function CookieBanner() {
     <>
       {showBanner && (
         <div
-          className="fixed inset-0 z-[1000] flex items-end justify-center pb-6 sm:pb-8 md:items-center md:justify-center md:pb-0 lg:static lg:h-full lg:w-full lg:flex lg:items-center lg:justify-center"
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 sm:p-6"
           aria-modal="true"
           role="dialog"
           aria-label="Cookie consent"
         >
-          <div className="fixed inset-0 bg-black/40 sm:backdrop-blur-sm lg:hidden" onClick={() => setShowBanner(false)} aria-hidden="true" />
-          <div className="relative w-full sm:w-[92%] sm:max-w-md lg:w-auto lg:max-w-none lg:bg-transparent lg:shadow-none">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl relative lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <div
+            className="fixed inset-0"
+            onClick={() => setShowBanner(false)}
+            aria-hidden="true"
+          />
+          <div className="relative w-full sm:w-[92%] sm:max-w-md bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl max-h-[90vh] flex flex-col">
               <button
                 onClick={() => setShowBanner(false)}
                 className="absolute right-4 top-4 p-2 rounded-md text-slate-400 hover:text-navy hover:bg-slate-100 transition touch-target"
@@ -125,7 +128,6 @@ export default function CookieBanner() {
                   Accept All Cookies
                 </button>
               </div>
-            </div>
           </div>
         </div>
       )}
