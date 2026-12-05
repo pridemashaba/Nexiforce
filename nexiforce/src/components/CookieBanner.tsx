@@ -11,6 +11,16 @@ export default function CookieBanner() {
   const [openSettings, setOpenSettings] = useState(false);
   const [showBanner, setShowBanner] = useState(false);
 
+  const acceptAllAndClose = () => {
+    acceptAll();
+    setShowBanner(false);
+  };
+
+  const rejectOptionalAndClose = () => {
+    rejectOptional();
+    setShowBanner(false);
+  };
+
   useEffect(() => {
     if (isReady && !hasConsented) {
       setShowBanner(true);
@@ -97,7 +107,7 @@ export default function CookieBanner() {
 
               <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row gap-3 justify-end">
                 <button
-                  onClick={rejectOptional}
+                  onClick={rejectOptionalAndClose}
                   className="flex-1 sm:w-auto rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-navy hover:bg-slate-50 transition"
                 >
                   Reject Optional Cookies
@@ -109,7 +119,7 @@ export default function CookieBanner() {
                   Manage Preferences
                 </button>
                 <button
-                  onClick={acceptAll}
+                  onClick={acceptAllAndClose}
                   className="flex-1 sm:w-auto rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-blue-600 transition shadow-lg shadow-brand/25"
                 >
                   Accept All Cookies
