@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ShieldCheck, SlidersHorizontal, X, CheckCircle2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { SlidersHorizontal, X, CheckCircle2 } from "lucide-react";
 import { useCookieConsent } from "../contexts/CookieConsentContext";
 import { CATEGORY_LABELS, type CookieCategory } from "../lib/cookieConsent";
 
@@ -47,44 +46,38 @@ export default function CookieBanner() {
           role="dialog"
           aria-label="Cookie consent"
         >
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 w-full sm:w-auto shrink-0">
-              <ShieldCheck className="text-brand shrink-0 mt-0.5 sm:mt-0" size={20} />
-              <div>
-                <h3 className="text-xs sm:text-sm font-bold text-navy leading-tight">Your Privacy Matters</h3>
-                <p className="text-[10px] sm:text-xs text-slate-600 leading-relaxed mt-0.5 sm:mt-1">
-                  We use cookies to enhance your experience, analyse traffic, and improve our services. Choose which
-                  categories to allow below.
-                </p>
-              </div>
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-4 sm:p-5 flex flex-wrap items-center gap-2 sm:gap-4">
+            {/* Heading + brand */}
+            <div className="flex flex-col items-start gap-1 shrink-0">
+              <h3 className="text-[10px] sm:text-xs font-bold text-navy leading-tight">Your Privacy Matters</h3>
+              <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-brand">NEXIFORCE</span>
             </div>
 
-            <div className="w-full sm:w-auto mt-3 sm:mt-0 flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
-              <p className="text-[10px] sm:text-xs text-slate-500 leading-tight">
-                <Link to="/privacy-policy" className="text-brand hover:underline">Privacy Policy</Link>{" "}
-                ·{" "}
-                <Link to="/cookie-policy" className="text-brand hover:underline">Cookie Policy</Link>
-              </p>
-            </div>
+            {/* Description */}
+            <p className="flex-1 min-w-0 text-[10px] sm:text-xs text-slate-600 leading-relaxed">
+              We use cookies to improve your browsing experience, analyse website traffic and understand how visitors
+              use our website.
+            </p>
 
-            <div className="w-full sm:w-auto flex flex-wrap justify-center sm:justify-end gap-2 sm:gap-3 mt-3 sm:mt-0">
+            {/* Button row */}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+              <button
+                onClick={acceptAllAndClose}
+                className="whitespace-nowrap min-w-[88px] rounded-xl bg-brand px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold text-white hover:bg-blue-600 transition shadow-lg shadow-brand/25 touch-target"
+              >
+                Accept All
+              </button>
               <button
                 onClick={rejectOptionalAndClose}
-                className="whitespace-nowrap min-w-[96px] rounded-xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-[10px] sm:text-xs font-semibold text-navy hover:bg-slate-50 transition touch-target"
+                className="whitespace-nowrap min-w-[88px] rounded-xl border border-slate-200 bg-white px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold text-navy hover:bg-slate-50 transition touch-target"
               >
                 Reject Optional
               </button>
               <button
                 onClick={() => setOpenSettings(true)}
-                className="whitespace-nowrap min-w-[96px] rounded-xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-[10px] sm:text-xs font-semibold text-navy hover:bg-slate-50 transition touch-target"
+                className="whitespace-nowrap min-w-[88px] rounded-xl border border-slate-200 bg-white px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold text-navy hover:bg-slate-50 transition touch-target"
               >
                 Cookie Settings
-              </button>
-              <button
-                onClick={acceptAllAndClose}
-                className="whitespace-nowrap min-w-[96px] rounded-xl bg-brand px-4 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-xs font-semibold text-white hover:bg-blue-600 transition shadow-lg shadow-brand/25 touch-target"
-              >
-                Accept All
               </button>
             </div>
           </div>
