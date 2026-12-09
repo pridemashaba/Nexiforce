@@ -51,7 +51,7 @@ export default function CookieBanner() {
             onClick={() => setShowBanner(false)}
             aria-hidden="true"
           />
-          <div className="relative w-full sm:w-[92%] sm:max-w-md bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl max-h-[90vh] flex flex-col">
+          <div className="relative w-full max-w-md sm:w-[92%] bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl max-h-[90vh] flex flex-col">
               <button
                 onClick={() => setShowBanner(false)}
                 className="absolute right-4 top-4 p-2 rounded-md text-slate-400 hover:text-navy hover:bg-slate-100 transition touch-target"
@@ -144,7 +144,7 @@ export default function CookieBanner() {
             onClick={() => setOpenSettings(false)}
             aria-hidden="true"
           />
-          <div className="relative w-full sm:w-[92%] sm:max-w-2xl bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="relative w-full max-w-2xl sm:w-[92%] bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-navy">Manage cookie preferences</h2>
