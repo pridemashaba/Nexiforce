@@ -1,40 +1,37 @@
 import { Link } from "react-router-dom";
-import SectionHeading from "../components/SectionHeading";
-import ProjectCard from "../components/ProjectCard";
 import CTASection from "../components/CTASection";
+import PageHeader from "../components/PageHeader";
+import ProjectFeature from "../components/ProjectFeature";
 import { projects } from "../data/projects";
-import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Portfolio() {
-  usePageMeta(
-    "Our Work — Nexiforce",
-    "Selected projects and case studies from Nexiforce."
-  );
-
   return (
     <>
-      <section className="bg-navy">
-        <div className="container-wide py-16 md:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-light">Our Work</p>
-          <h1 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight text-white">
-            Projects and partnerships.
-          </h1>
-          <p className="mt-4 max-w-3xl text-slate-300">
-            A selection of work we have delivered. Additional projects will be added as they go live.
-          </p>
+      <PageHeader
+        current="Our Work"
+        title="Work you can visit and judge for yourself"
+        lead="We only show projects that are live. Open the website, try it on your phone and see how it holds up."
+      />
+
+      <section className="container-page py-section">
+        <h2 className="sr-only">Client projects</h2>
+        <div className="space-y-24">
+          {projects.map((p) => <ProjectFeature key={p.slug} project={p} variant="full" />)}
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="container-wide py-16">
-          <SectionHeading eyebrow="Featured" title="Recent work" />
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-2">
-            {projects.map((p) => <ProjectCard key={p.slug} project={p} />)}
+      <section className="bg-mist">
+        <div className="container-page grid items-center gap-x-16 gap-y-7 py-section lg:grid-cols-[1.4fr_1fr]">
+          <div className="max-w-measure">
+            <h2 className="text-h2">Want to see something closer to your own project?</h2>
+            <p className="mt-4 text-lead text-ink-soft">
+              We are building our client base and add projects as they go live. Tell us what you have in mind and we will
+              explain how we would approach it before you commit to anything.
+            </p>
           </div>
-          <div className="mt-10">
-            <Link to="/contact" className="text-sm font-semibold text-brand hover:underline">
-              Discuss your project with us →
-            </Link>
+          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <Link to="/contact" className="btn btn-primary">Discuss your project</Link>
+            <Link to="/services" className="btn btn-outline">Explore Our Services</Link>
           </div>
         </div>
       </section>

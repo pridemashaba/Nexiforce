@@ -1,30 +1,37 @@
-import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton";
-import ScrollToTop from "./components/ScrollToTop";
+import { Route, Routes } from "react-router-dom";
 import CookieBanner from "./components/CookieBanner";
-import { CookieConsentProvider } from "./contexts/CookieConsentContext";
-import Home from "./pages/Home";
-import Services from "./pages/Services";
+import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton";
+import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+import RouteEffects from "./components/RouteEffects";
+import { CookieConsentProvider } from "./contexts/CookieConsentProvider";
 import About from "./pages/About";
-import Portfolio from "./pages/Portfolio";
 import Contact from "./pages/Contact";
 import CookiePolicy from "./pages/CookiePolicy";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import Portfolio from "./pages/Portfolio";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import ServiceDetail from "./pages/ServiceDetail";
+import Services from "./pages/Services";
 
 export default function App() {
   return (
     <CookieConsentProvider>
       <div className="flex min-h-screen flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
-        <ScrollToTop />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-control focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-navy"
+        >
+          Skip to content
+        </a>
+        <RouteEffects />
         <Navbar />
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/work" element={<Portfolio />} />
             <Route path="/contact" element={<Contact />} />

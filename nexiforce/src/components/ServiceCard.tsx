@@ -2,20 +2,24 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Service } from "../data/services";
 
+/** Sits in a grid with 1px gaps over a line-coloured background, which draws the rules between cards. */
 export default function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
   return (
-    <article className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 sm:p-6 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg min-h-[200px]">
-      <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-blue-50 text-brand">
-        <Icon size={20} className="sm:size-5" />
+    <article className="group relative flex flex-col bg-white p-6 transition-colors hover:bg-brand-50 focus-within:bg-brand-50 lg:p-7">
+      <div className="flex items-center gap-3.5 sm:block">
+        <Icon size={30} strokeWidth={1.75} className="shrink-0 text-brand" aria-hidden="true" />
+        <h3 className="text-h3 sm:mt-5">{service.title}</h3>
       </div>
-      <h3 className="mt-3 sm:mt-4 text-base sm:text-lg font-semibold text-navy">{service.title}</h3>
-      <p className="mt-1 sm:mt-2 text-sm text-slate-600 leading-relaxed">{service.summary}</p>
+      <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">{service.summary}</p>
+      <p className="mb-5 mt-2.5 sm:mb-6 sm:mt-3 text-[0.9375rem] font-semibold leading-relaxed">{service.benefit}</p>
+      {/* The link covers the whole card, so the card is one large target with one tab stop. */}
       <Link
-        to={`/services#${service.slug}`}
-        className="mt-3 sm:mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-blue-700 touch-target"
+        to={`/services/${service.slug}`}
+        className="mt-auto inline-flex items-center gap-1.5 text-[0.9375rem] font-bold text-brand after:absolute after:inset-0"
       >
-        Learn more <ArrowRight size={14} className="sm:size-4" />
+        <span>Learn More<span className="sr-only"> about {service.title}</span></span>
+        <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
       </Link>
     </article>
   );

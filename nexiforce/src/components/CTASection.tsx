@@ -1,28 +1,32 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import WhatsAppLink from "./WhatsAppLink";
 
-export default function CTASection() {
+type Props = { title?: string; body?: string; service?: { slug: string; title: string } };
+
+export default function CTASection({
+  title = "Ready to move your business forward?",
+  body = "Let's discuss your business needs and find the right digital solution.",
+  service,
+}: Props) {
   return (
-    <section className="bg-navy">
-      <div className="container-wide py-16 md:py-20 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-          Ready to grow with the right technology partner?
-        </h2>
-        <p className="mx-auto mt-4 max-w-3xl text-slate-300">
-          Tell us about your business and we will recommend a practical next step.
-        </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-blue-600 transition"
-          >
-            Get a Quote
+    <section className="on-dark bg-brand text-white">
+      <div className="container-page flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:justify-between lg:py-16">
+        <div className="max-w-measure">
+          <h2 className="text-h2">{title}</h2>
+          <p className="mt-3 text-lead">{body}</p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <Link to={service ? `/contact?service=${service.slug}` : "/contact"} className="btn btn-light">
+            Get a Quote <ArrowRight size={18} aria-hidden="true" />
           </Link>
-          <Link
-            to="/services"
-            className="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition"
-          >
-            Explore Our Services
-          </Link>
+          <WhatsAppLink
+            variant="on-dark"
+            message={
+              service &&
+              `Hello NEXIFORCE! I am interested in your ${service.title} service. Please provide me with more information.`
+            }
+          />
         </div>
       </div>
     </section>

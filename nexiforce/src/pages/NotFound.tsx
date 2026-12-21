@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
-import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function NotFound() {
-  usePageMeta("Page not found — Nexiforce", "The page you are looking for could not be found.");
   return (
-    <section className="bg-white min-h-[60vh] flex items-center justify-center">
-      <div className="container-wide py-24 text-center">
-        <p className="text-sm font-semibold text-brand">404</p>
-        <h1 className="mt-2 text-3xl font-bold text-navy">Page not found</h1>
-        <p className="mt-3 text-slate-600">The page you are looking for does not exist or has moved.</p>
-        <Link to="/" className="mt-6 inline-block rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-blue-600 transition">
-          Back to Home
-        </Link>
+    <section className="container-page py-section">
+      <p className="font-bold text-brand">Error 404</p>
+      <h1 className="mt-3 text-h1">We could not find that page</h1>
+      <p className="mt-4 max-w-measure text-lead text-ink-soft">
+        The address may be mistyped, or the page may have moved. These links will get you back on track.
+      </p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link to="/" className="btn btn-primary">Go to the home page</Link>
+        <Link to="/services" className="btn btn-outline">See our services</Link>
+        <Link to="/contact" className="btn btn-outline">Contact us</Link>
       </div>
     </section>
   );

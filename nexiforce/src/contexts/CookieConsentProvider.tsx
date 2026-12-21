@@ -1,106 +1,38 @@
-"use client";
-
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import {
-  type CookieCategory,
-  type CookieConsent,
-  DEFAULT_CONSENT,
-  clearConsent,
-  isCategoryEnabled,
-  loadConsent,
-  saveConsent,
-} from "../lib/cookieConsent";
-
-interface CookieConsentContextValue {
-  consent: CookieConsent;
-  hasConsented: boolean;
-  isReady: boolean;
-  acceptAll: () => void;
-  rejectOptional: () => void;
-  updateCategory: (category: CookieCategory, enabled: boolean) => void;
-  savePreferences: () => void;
-  isEnabled: (category: CookieCategory) => boolean;
-  reset: () => void;
-}
-
-const CookieConsentContext = createContext<CookieConsentContextValue | null>(null);
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { CONSENT_VERSION, loadConsent, saveConsent, type CookieConsent, type OptionalCategory } from "../lib/cookieConsent";
+import { clearDraft } from "../lib/enquiryDraft";
+import { CookieConsentContext, type CookieConsentValue } from "./cookieConsentContext";
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
-  const [consent, setConsent] = useState<CookieConsent>(DEFAULT_CONSENT);
-  const [isReady, setIsReady] = useState(false);
-  const [hasConsentedState, setHasConsentedState] = useState(false);
+  // Undefined until storage has been read, so prerendered HTML and the first client render match.
+  const [consent, setConsent] = useState<CookieConsent | null | undefined>(undefined);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   useEffect(() => {
-    const stored = loadConsent();
-    setConsent(stored ?? DEFAULT_CONSENT);
-    setHasConsentedState(!!stored);
-    setIsReady(true);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage is only readable after hydration
+    setConsent(loadConsent());
   }, []);
 
-  const acceptAll = () => {
-    const next: CookieConsent = {
-      ...DEFAULT_CONSENT,
-      necessary: true,
-      analytics: true,
-      marketing: true,
-      preferences: true,
-      timestamp: Date.now(),
-      version: 1,
-    };
-    setConsent(next);
-    setHasConsentedState(true);
+  const choose = useCallback((choice: Record<OptionalCategory, boolean>) => {
+    const next: CookieConsent = { ...choice, timestamp: Date.now(), version: CONSENT_VERSION };
     saveConsent(next);
-  };
-
-  const rejectOptional = () => {
-    const next: CookieConsent = {
-      ...DEFAULT_CONSENT,
-      necessary: true,
-      analytics: false,
-      marketing: false,
-      preferences: false,
-      timestamp: Date.now(),
-      version: 1,
-    };
+    if (!next.preferences) clearDraft();
     setConsent(next);
-    setHasConsentedState(true);
-    saveConsent(next);
-  };
+    setIsSettingsOpen(false);
+  }, []);
 
-  const updateCategory = (category: CookieCategory, enabled: boolean) => {
-    setConsent((prev) => ({ ...prev, [category]: enabled }));
-  };
-
-  const savePreferences = () => {
-    setHasConsentedState(true);
-    void saveConsent(consent);
-  };
-
-  const isEnabled = (category: CookieCategory) => isCategoryEnabled(consent, category);
-
-  const reset = () => {
-    setConsent(DEFAULT_CONSENT);
-    setHasConsentedState(false);
-    clearConsent();
-  };
-
-  const value: CookieConsentContextValue = {
-    consent,
-    hasConsented: hasConsentedState,
-    isReady,
-    acceptAll,
-    rejectOptional,
-    updateCategory,
-    savePreferences,
-    isEnabled,
-    reset,
-  };
+  const value = useMemo<CookieConsentValue>(
+    () => ({
+      isReady: consent !== undefined,
+      hasChosen: Boolean(consent),
+      isEnabled: (category) => consent?.[category] === true,
+      choose,
+      isSettingsOpen,
+      openSettings: () => setIsSettingsOpen(true),
+      closeSettings: () => setIsSettingsOpen(false),
+    }),
+    [consent, choose, isSettingsOpen]
+  );
 
   return <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>;
-}
-
-export function useCookieConsent() {
-  const ctx = useContext(CookieConsentContext);
-  if (!ctx) throw new Error("useCookieConsent must be used within a CookieConsentProvider");
-  return ctx;
 }

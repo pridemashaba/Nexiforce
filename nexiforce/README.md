@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# NEXIFORCE website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website at https://www.nexiforce.co.za/, built with React, TypeScript, Vite and Tailwind CSS and hosted on Vercel.
 
-Currently, two official plugins are available:
+Every page is prerendered to static HTML at build time, then hydrated by React in the browser.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commands
 
-## React Compiler
+Requires Node 20.19 or later.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check, build and prerender into `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm run lint` | Run ESLint |
+| `npm test` | Test the enquiry logic and the built pages (build first) |
+| `npm run check` | Lint, build and test. Run this before deploying |
 
-## Expanding the ESLint configuration
+## Where to change things
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| To change | Edit |
+| --- | --- |
+| Email, phone, WhatsApp number, navigation | `src/data/site.ts` |
+| Services: text, FAQs, page titles | `src/data/services.ts` |
+| Portfolio projects | `src/data/projects.ts` and `src/assets/work/` |
+| Process, problems, reasons to choose us | `src/data/process.ts`, `problems.ts`, `reasons.ts` |
+| Titles and descriptions of the other pages | `src/lib/pageMeta.ts` |
+| Colours, type, spacing, shadows | `tailwind.config.js` |
+| Buttons, form fields, links | `src/index.css` |
+| Form rules, budget ranges, Formspree address | `src/lib/enquiry.ts` |
+| Security headers and caching | `vercel.json` |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+A new service in `services.ts` gets its page, sitemap entry and links automatically. For any other new page, add a
+route in `src/App.tsx` and an entry in `src/lib/pageMeta.ts`. In both cases, update the page count in `tests/build.test.mjs`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Things to know
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- **Security policy.** `vercel.json` blocks scripts, styles and connections from other domains. To add a tool such as
+  analytics, allow its domain there, and follow the note in `src/lib/cookieConsent.ts` so it loads only with consent.
+- **No inline styles.** The policy also blocks `style="..."` in prerendered HTML. Use classes. A test checks this.
+- **Unknown addresses** return `404.html` with a 404 status, so `vercel.json` has no catch-all rewrite.
+- **Policy pages** carry a fixed "last updated" date. Change it when the text changes.
