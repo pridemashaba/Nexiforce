@@ -18,11 +18,15 @@ const proof: { title: string; body: ReactNode }[] = [
     title: "Live client work",
     body: (
       <>
-        Visit the website we built for{" "}
+        Visit the websites we built for{" "}
         <a href={projects[0].url} target="_blank" rel="noopener noreferrer" className="inline-link">
           Renmat Trading<span className="sr-only"> (opens in a new tab)</span>
+        </a>{" "}
+        and{" "}
+        <a href={projects[1].url} target="_blank" rel="noopener noreferrer" className="inline-link">
+          N.M. EnviroShield Consulting<span className="sr-only"> (opens in a new tab)</span>
         </a>
-        , a supplier to corporate and government clients.
+        .
       </>
     ),
   },
@@ -95,7 +99,7 @@ export default function Home() {
       </section>
 
       <section className="container-page py-section">
-        <SectionHeading title="Featured project" />
+        <SectionHeading title="Featured project" subtitle={`One of ${projects.length} live client websites.`} />
         <div className="mt-10">
           <ProjectFeature project={projects[0]} />
         </div>

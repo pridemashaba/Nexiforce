@@ -28,7 +28,7 @@ const staticPages: Record<string, { title: string; description: string }> = {
   "/work": {
     title: "Our Work | NEXIFORCE",
     description:
-      "See live client work by NEXIFORCE, including the Renmat Trading business website, with what was delivered and a link to visit it.",
+      "Live client websites by NEXIFORCE for Renmat Trading and N.M. EnviroShield Consulting, with what was delivered and links to visit them.",
   },
   "/contact": {
     title: "Get a Quote | Contact NEXIFORCE",

@@ -15,8 +15,8 @@ export default function Portfolio() {
 
       <section className="container-page py-section">
         <h2 className="sr-only">Client projects</h2>
-        <div className="space-y-24">
-          {projects.map((p) => <ProjectFeature key={p.slug} project={p} variant="full" />)}
+        <div className="divide-y divide-line [&>*+*]:pt-20 [&>*]:pb-20 [&>*:last-child]:pb-0">
+          {projects.map((p, i) => <ProjectFeature key={p.slug} project={p} variant="full" flip={i % 2 === 1} />)}
         </div>
       </section>
 

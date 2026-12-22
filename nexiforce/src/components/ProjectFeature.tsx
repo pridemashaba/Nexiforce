@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 
 /** "summary" is the home page version; "full" is the case study on Our Work. */
-export default function ProjectFeature({ project, variant = "summary" }: { project: Project; variant?: "summary" | "full" }) {
+type Props = { project: Project; variant?: "summary" | "full"; /** Puts the screenshots on the right at desktop widths. */ flip?: boolean };
+
+export default function ProjectFeature({ project, variant = "summary", flip = false }: Props) {
   const full = variant === "full";
   const { images } = project;
 
   const screenshots = (
-    <div className="relative pb-10 pr-6 sm:pb-12 sm:pr-14">
+    <div className={`relative pb-10 pr-6 sm:pb-12 sm:pr-14 ${flip ? "lg:order-last" : ""}`}>
       <div className="overflow-hidden rounded-card border border-line bg-white shadow-card">
         <div className="flex h-9 items-center gap-1.5 border-b border-line px-4" aria-hidden="true">
           {[0, 1, 2].map((i) => <span key={i} className="h-2.5 w-2.5 rounded-full bg-line" />)}
@@ -40,7 +42,7 @@ export default function ProjectFeature({ project, variant = "summary" }: { proje
 
   return (
     <article>
-      <div className={`grid items-center gap-x-14 gap-y-8 ${full ? "lg:grid-cols-[1.35fr_1fr]" : "lg:grid-cols-[1.25fr_1fr]"}`}>
+      <div className={`grid items-center gap-x-14 gap-y-8 ${full ? (flip ? "lg:grid-cols-[1fr_1.35fr]" : "lg:grid-cols-[1.35fr_1fr]") : "lg:grid-cols-[1.25fr_1fr]"}`}>
         {screenshots}
         <div>
           <p className="font-bold text-brand">{project.client}</p>
@@ -65,7 +67,7 @@ export default function ProjectFeature({ project, variant = "summary" }: { proje
               Visit live website <ExternalLink size={17} aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
-            {!full && <Link to="/work" className="text-link min-h-[44px]">Read about the project</Link>}
+            {!full && <Link to="/work" className="text-link min-h-[44px]">See all our work</Link>}
           </div>
         </div>
       </div>
